@@ -1,0 +1,32 @@
+services:
+  backend:
+    container_name: backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Bangkok
+      
+  frontend:
+    container_name: frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "5573:5573"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      TZ: Asia/Bangkok
+      CHOKIDAR_USEPOLLING: "true"
+    depends_on:
+      - backend
